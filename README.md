@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# HealthBot Pro 🩺
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Welcome to **HealthBot Pro**, a full-stack, AI-powered health monitoring and assistance application. It provides users with an empathetic chatbot companion, symptom tracking with automated AI diagnostics, a wellness index dashboard, medication adherence tracking, and interactive health trend visualizations.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📂 Project Structure
 
-### `npm start`
+```
+healthbot/
+├── backend/                  # Flask REST API
+│   ├── models/
+│   │   ├── chatbot.py        # OpenAI Chatbot integration with mock fallback
+│   │   └── symptom_analyzer.py # Structured JSON symptom reports
+│   ├── routes/
+│   │   ├── auth_routes.py    # Login, Registration, JWT authentication
+│   │   ├── chat_routes.py    # Conversation routes & database history
+│   │   └── health_routes.py  # Symptom logs, medication checklists, and scores
+│   ├── app.py                # Main Flask entry point
+│   ├── database.py           # SQLAlchemy SQLite schema and operations
+│   ├── requirements.txt      # Python dependencies
+│   └── .env                  # Environment config template
+├── frontend/                 # React SPA
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── LoginPage.jsx     # Auth login/signup with profiles
+│   │   │   ├── DashboardPage.jsx # Health Score Circle, Symptom Form, Medications
+│   │   │   ├── ChatPage.jsx      # Dynamic chat bubbles and question chips
+│   │   │   └── HistoryPage.jsx   # Recharts Line Chart and logs feed
+│   │   ├── App.jsx           # App layout, Router, and Sidebar navigation
+│   │   └── index.css         # Custom font (Outfit) and Tailwind import
+│   └── package.json          # Frontend packages (Lucide, Recharts, Axios, Tailwind)
+├── notebooks/
+│   └── data_analysis.ipynb   # Wellness data analysis and visualization notebook
+└── README.md                 # Project guide (this file)
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🚀 Getting Started
 
-### `npm test`
+### 1. Backend Service Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+To set up the Flask API:
+1. Navigate to the `backend/` folder:
+   ```bash
+   cd backend
+   ```
+2. Create and activate a Python virtual environment (recommended):
+   ```bash
+   python -m venv venv
+   # On Windows (PowerShell):
+   .\venv\Scripts\Activate.ps1
+   # On macOS/Linux:
+   source venv/bin/activate
+   ```
+3. Install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Configure environment variables in `.env` (the SQLite database `health.db` will be created automatically):
+   - Modify the `OPENAI_API_KEY` if you have a key, or leave it as default to run in **Mock Fallback Mode** (the app provides realistic, simulated AI wellness responses without an active billing key!).
+5. Start the backend server:
+   ```bash
+   python app.py
+   ```
+   *The server runs locally at `http://localhost:5000`.*
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Frontend React Setup
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+We have configured the frontend to resolve dependencies and import Tailwind CSS. To launch the React application:
+1. Open a new terminal and navigate to the `frontend/` folder:
+   ```bash
+   cd frontend
+   ```
+2. Start the development server:
+   ```bash
+   npm start
+   ```
+   *The web application will automatically open in your browser at `http://localhost:3000`.*
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+### 3. Data Analysis Notebook
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+To view and run the analytics:
+1. Navigate to the `notebooks/` folder:
+   ```bash
+   cd notebooks
+   ```
+2. Launch Jupyter Notebook or VS Code Jupyter:
+   ```bash
+   jupyter notebook
+   ```
+3. Open `data_analysis.ipynb` and run all cells to generate synthetic logs, plot severity charts, and evaluate medication compliance correlations.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ✨ Key Features
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **Empathetic Chatbot**: Talk to a conversational assistant with a profile-context booster (sends age and symptoms to customize LLM guidelines). Includes clickable suggestion chips to fast-track queries.
+- **Dynamic Wellness Index**: A beautiful circular score index that grades the user's health from 10-100 based on symptom frequency, log severity, and medication adherence.
+- **Symptom Assessor**: Check off logged symptoms with a severity slider. It generates a detailed triage report displaying *Possible Causes*, *Triage Level* (Low/Medium/High), *Self-Care Steps*, and *Doctor Checklist Questions*.
+- **Interactive Recharts Trends**: Check out a chronological line chart of symptom severity levels over time. Expand any log card to inspect old AI diagnostics.
+- **Medications Manager**: Checkbox log for active daily prescriptions.
+- **Secure Profiles**: Session-persistent login and signup with age and demographic data collection.
